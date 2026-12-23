@@ -1,0 +1,555 @@
+.scms-card-relative {
+  position: relative !important;
+}
+
+.scms-card-selected {
+  outline: 2px solid #ff5500 !important;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.scms-playlist-row {
+  padding-left: 40px !important;
+}
+
+.scms-row-removed {
+  opacity: 0.35;
+  filter: grayscale(1);
+  pointer-events: none;
+}
+
+.scms-checkbox-btn {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: rgba(18, 18, 20, 0.72);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.scms-checkbox-inline {
+  top: 50%;
+  left: 8px;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+}
+
+.scms-checkbox-btn:hover {
+  transform: scale(1.1);
+  border-color: #ff5500;
+  background: rgba(18, 18, 20, 0.9);
+}
+
+.scms-checkbox-inline:hover {
+  transform: translateY(-50%) scale(1.1);
+}
+
+.scms-checkbox-btn.is-checked {
+  background: #ff5500;
+  border-color: #ff5500;
+}
+
+.scms-checkbox-btn svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+  pointer-events: none;
+}
+
+.scms-checkbox-btn.is-checked svg {
+  opacity: 1;
+}
+
+/* Floating Action Bar */
+.scms-bar {
+  position: fixed;
+  bottom: 62px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 99990;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(20, 20, 23, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  color: #f5f5f7;
+  font-family: Interstate, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.scms-bar.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.scms-bar-count {
+  font-weight: 700;
+  color: #ff7733;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.scms-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.scms-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.scms-btn-primary {
+  background: #ff5500;
+  color: #fff;
+}
+
+.scms-btn-primary:hover:not(:disabled) {
+  background: #ff6a1f;
+}
+
+.scms-btn-danger {
+  background: #dc2626;
+  color: #fff;
+}
+
+.scms-btn-danger:hover:not(:disabled) {
+  background: #ef4444;
+}
+
+.scms-btn-ghost {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f5f5f7;
+}
+
+.scms-btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Modal */
+.scms-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Interstate, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.scms-modal {
+  width: 470px;
+  max-width: calc(100vw - 32px);
+  max-height: 86vh;
+  background: #18181b;
+  color: #f5f5f7;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.scms-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.scms-modal-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.scms-modal-close {
+  background: transparent;
+  border: none;
+  color: #a1a1aa;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.scms-modal-close:hover {
+  color: #fff;
+}
+
+/* Selected Tracks Preview */
+.scms-preview-section {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #131316;
+}
+
+.scms-preview-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 18px;
+  background: transparent;
+  border: none;
+  color: #d4d4d8;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.scms-preview-toggle:hover {
+  color: #fff;
+}
+
+.scms-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 18px 10px;
+  max-height: 126px;
+  overflow-y: auto;
+}
+
+.scms-preview-list-tall {
+  padding: 0;
+  max-height: 240px;
+}
+
+.scms-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12px;
+}
+
+.scms-preview-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.scms-preview-title {
+  color: #f5f5f7;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scms-preview-artist {
+  color: #a1a1aa;
+  font-size: 11px;
+  flex-shrink: 0;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scms-dup-badge {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: rgba(250, 204, 21, 0.16);
+  color: #fde047;
+}
+
+.scms-preview-remove {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #a1a1aa;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scms-preview-remove:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+.scms-preview-empty {
+  text-align: center;
+  color: #a1a1aa;
+  font-size: 12px;
+  padding: 10px 0;
+}
+
+.scms-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 18px 0;
+}
+
+.scms-tab {
+  flex: 1;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #a1a1aa;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.scms-tab.is-active {
+  background: #ff5500;
+  color: #fff;
+}
+
+.scms-modal-body {
+  padding: 14px 18px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.scms-confirm-desc {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #d4d4d8;
+  line-height: 1.45;
+}
+
+.scms-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #101013;
+  color: #fff;
+  font-size: 13px;
+  outline: none;
+}
+
+.scms-input:focus {
+  border-color: #ff5500;
+}
+
+.scms-playlist-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.scms-playlist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #222227;
+  color: #f5f5f7;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.scms-playlist-item:hover {
+  border-color: rgba(255, 85, 0, 0.6);
+  background: #2a2a30;
+}
+
+.scms-playlist-item.is-selected {
+  border-color: #ff5500;
+  background: rgba(255, 85, 0, 0.15);
+}
+
+.scms-playlist-name {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scms-playlist-meta {
+  font-size: 11.5px;
+  color: #a1a1aa;
+  flex-shrink: 0;
+}
+
+.scms-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  margin-left: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #d4d4d8;
+}
+
+.scms-dup-summary {
+  margin-top: 10px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+  color: #e4e4e7;
+}
+
+.scms-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: #d4d4d8;
+  cursor: pointer;
+}
+
+.scms-field-label {
+  display: block;
+  font-size: 12px;
+  color: #a1a1aa;
+  margin-bottom: 6px;
+  margin-top: 10px;
+}
+
+.scms-radio-group {
+  display: flex;
+  gap: 14px;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.scms-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #141417;
+}
+
+.scms-status-msg {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: #f87171;
+  line-height: 1.45;
+}
+
+.scms-captcha-link {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: #ff5500;
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.scms-captcha-link:hover {
+  background: #ff6a1f;
+}
+
+.scms-empty {
+  text-align: center;
+  padding: 24px 12px;
+  color: #a1a1aa;
+  font-size: 13px;
+}
+
+/* Toast */
+.scms-toast {
+  position: fixed;
+  top: 64px;
+  right: 20px;
+  z-index: 100000;
+  max-width: 380px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #18181b;
+  color: #f5f5f7;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  font-family: Interstate, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.scms-toast.is-success {
+  border-color: #22c55e;
+}
+
+.scms-toast.is-error {
+  border-color: #ef4444;
+}
+
+.scms-toast a {
+  color: #ff7733;
+  text-decoration: underline;
+  margin-left: 8px;
+}
+
+.scms-toast-action {
+  margin-left: 8px;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.scms-toast-action:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
