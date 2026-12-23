@@ -1,0 +1,67 @@
+
+name: Build and Release Chrome Extension
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build ZIP and publish GitHub Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate extension manifest
+        id: manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ ! -f manifest.json ]; then
+            echo "::error::manifest.json was not found."
+            exit 1
+          fi
+
+          VERSION=$(node -p "require('./manifest.json').version")
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+
+          if [ "$VERSION" != "$TAG_VERSION" ]; then
+            echo "::error::Tag version and manifest version do not match."
+            exit 1
+          fi
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Create distributable ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          ZIP_NAME="soundcloud-likes-multiselect-v${{ steps.manifest.outputs.version }}.zip"
+
+          zip -r "$ZIP_NAME" \
+            manifest.json \
+            background.js \
+            content.js \
+            page-bridge.js \
+            popup.html \
+            popup.js \
+            styles.css \
+            icons/
+
+          unzip -l "$ZIP_NAME"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: SoundCloud Likes Multi-Select v${{ steps.manifest.outputs.version }}
+          generate_release_notes: true
+          files: soundcloud-likes-multiselect-v${{ steps.manifest.outputs.version }}.zip
+
